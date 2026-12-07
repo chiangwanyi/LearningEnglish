@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+/* 设计变量：原单文件里的 :root 变量原样搬过来，改名成 Tailwind 的 theme token，
+   这样 bg-card / text-ink / border-line / bg-primary-soft 这些工具类直接可用。 */
+@theme {
+  --color-bg: #f5f6fa;
+  --color-card: #ffffff;
+  --color-ink: #1b2030;
+  --color-muted: #6b7280;
+  --color-line: #e6e8f0;
+  --color-primary: #4f46e5;
+  --color-primary-soft: #eef0ff;
+  --color-primary-deep: #3730a3;
+  --color-ok: #15803d;
+  --color-ok-soft: #e9f7ef;
+  --color-ok-line: #86d9a6;
+  --color-bad: #c62828;
+  --color-bad-soft: #fdecec;
+  --color-bad-line: #f0a5a5;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --animate-shake: shake 0.4s ease;
+  --animate-pop: pop 0.35s ease;
+}
+
+/* 触屏 / 桌面两支：原文件用 (hover:none) 和 (min-width:621px)+(hover:hover) 抹 hover 残留 */
+@custom-variant touch (@media (hover: none));
+@custom-variant desktop (@media (min-width: 621px) and (hover: hover));
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
+}
+
+@keyframes pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.012); }
+  100% { transform: scale(1); }
+}
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    background: var(--color-bg);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: contain;
+  }
+
+  button {
+    font-family: inherit;
+  }
+
+  button,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+}
+
+/* iOS 里 tap 完 hover 会粘住，触屏上统一把位移/阴影回滚 */
+@media (hover: none) {
+  .no-touch-hover {
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

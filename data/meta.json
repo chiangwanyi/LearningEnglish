@@ -1,0 +1,143 @@
+{
+  "meta": {
+    "title": "英语时态例句",
+    "model": "时间（3）× 体（4）= 12 个组合",
+    "version": "2026-12-03",
+    "note": "所有例句都在 sentences.csv 里。tag 列用分号分隔多个标签：「现在进行时」这类语法标签决定句子属于哪一格，其余是主题标签（如「旅游问路」）。"
+  },
+  "csv": {
+    "file": "sentences.csv",
+    "columns": [
+      "zh",
+      "en",
+      "tag"
+    ],
+    "key": "zh",
+    "tag_sep": ";"
+  },
+  "times": [
+    {
+      "key": "past",
+      "zh": "过去",
+      "en": "Past"
+    },
+    {
+      "key": "present",
+      "zh": "现在",
+      "en": "Present"
+    },
+    {
+      "key": "future",
+      "zh": "将来",
+      "en": "Future"
+    }
+  ],
+  "aspects": [
+    {
+      "key": "simple",
+      "zh": "一般体",
+      "en": "Simple"
+    },
+    {
+      "key": "continuous",
+      "zh": "进行体",
+      "en": "Continuous"
+    },
+    {
+      "key": "perfect",
+      "zh": "完成体",
+      "en": "Perfect"
+    },
+    {
+      "key": "perfcont",
+      "zh": "完成进行体",
+      "en": "Perfect Continuous"
+    }
+  ],
+  "cells": [
+    {
+      "time": "past",
+      "aspect": "simple",
+      "formula": "did",
+      "note": "最基础的叙事；被动用 was/were done",
+      "tag": "一般过去时"
+    },
+    {
+      "time": "past",
+      "aspect": "continuous",
+      "formula": "was/were doing",
+      "note": "过去某一刻正在进行",
+      "tag": "过去进行时"
+    },
+    {
+      "time": "past",
+      "aspect": "perfect",
+      "formula": "had done",
+      "note": "过去的过去，常与 when / by the time 搭配",
+      "tag": "过去完成时"
+    },
+    {
+      "time": "past",
+      "aspect": "perfcont",
+      "formula": "had been doing",
+      "note": "过去某点之前已经持续了多久",
+      "tag": "过去完成进行时"
+    },
+    {
+      "time": "present",
+      "aspect": "simple",
+      "formula": "do / does",
+      "note": "习惯、事实、状态",
+      "tag": "一般现在时"
+    },
+    {
+      "time": "present",
+      "aspect": "continuous",
+      "formula": "am/is/are doing",
+      "note": "此刻正在发生",
+      "tag": "现在进行时"
+    },
+    {
+      "time": "present",
+      "aspect": "perfect",
+      "formula": "have/has done",
+      "note": "已完成，且与现在有关",
+      "tag": "现在完成时"
+    },
+    {
+      "time": "present",
+      "aspect": "perfcont",
+      "formula": "have/has been doing",
+      "note": "从过去持续到现在，仍在继续",
+      "tag": "现在完成进行时"
+    },
+    {
+      "time": "future",
+      "aspect": "simple",
+      "formula": "will do",
+      "note": "will / be going to；也有 be supposed to、would 变体",
+      "tag": "一般将来时"
+    },
+    {
+      "time": "future",
+      "aspect": "continuous",
+      "formula": "will be doing",
+      "note": "将来某刻正在进行；也可用 be doing 表示已定安排",
+      "tag": "将来进行时"
+    },
+    {
+      "time": "future",
+      "aspect": "perfect",
+      "formula": "will have done",
+      "note": "到将来某一时间点已经完成",
+      "tag": "将来完成时"
+    },
+    {
+      "time": "future",
+      "aspect": "perfcont",
+      "formula": "will have been doing",
+      "note": "到将来某一点已持续多久",
+      "tag": "将来完成进行时"
+    }
+  ]
+}
